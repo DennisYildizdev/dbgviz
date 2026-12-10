@@ -1,0 +1,16 @@
+[package]
+name = "dbgviz"
+description = "Derive macro that marks Rust types for debugger visualizer generation with cargo-dbgviz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+keywords.workspace = true
+categories = ["development-tools::debugging"]
+readme = "../../README.md"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+dbgviz-core.workspace = true
+syn.workspace = true

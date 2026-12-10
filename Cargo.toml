@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/dbgviz-core", "crates/dbgviz", "crates/cargo-dbgviz", "examples/demo"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+keywords = ["debugger", "gdb", "lldb", "natvis", "visualizer"]
+categories = ["development-tools::debugging", "development-tools::cargo-plugins"]
+
+[workspace.dependencies]
+dbgviz-core = { path = "crates/dbgviz-core", version = "0.1.0" }
+dbgviz = { path = "crates/dbgviz", version = "0.1.0" }
+syn = { version = "2", features = ["full", "extra-traits"] }
+proc-macro2 = "1"
+quote = "1"

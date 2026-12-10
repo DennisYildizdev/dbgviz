@@ -1,0 +1,11 @@
+[package]
+name = "dbgviz-core"
+description = "Parser and code generators behind dbgviz: turns annotated Rust types into GDB, LLDB and natvis visualizers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+keywords.workspace = true
+
+[dependencies]
+syn.workspace = true
+proc-macro2 = { workspace = true, features = ["span-locations"] }

@@ -1,0 +1,33 @@
+$1 = groceries (2 items, 1299 cents) = {
+  name = "groceries",
+  items = Vec(size=2) = {#1 x2 = {
+      sku = 1,
+      qty = 2
+    }, #7 x1 = {
+      sku = 7,
+      qty = 1
+    }},
+  total_cents = 1299
+}
+$2 = 2.5 m = {
+  0 = 2.5
+}
+$3 = (3, 4) = {
+  left = 3,
+  right = 4
+}
+$4 = [circle r=1.5 = {
+    radius = 1.5
+  }, rect 2x3 = {
+    w = 2,
+    h = 3
+  }, point (4, 5) = {
+    0 = 4,
+    1 = 5
+  }, Empty]
+$5 = Green
+$6 = order 42: Red, "leave at door" = {
+  id = 42,
+  status = Red,
+  note = "leave at door"
+}

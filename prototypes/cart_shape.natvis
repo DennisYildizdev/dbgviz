@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written natvis for `Cart` from examples/demo (Windows MSVC targets).
+     Not verified on Windows yet: no Windows machine was available. -->
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+  <Type Name="dbgviz_demo::Cart">
+    <DisplayString>{name} ({items.len} items)</DisplayString>
+    <Expand>
+      <Item Name="name">name</Item>
+      <Item Name="items">items</Item>
+      <Item Name="total_cents">total_cents</Item>
+    </Expand>
+  </Type>
+</AutoVisualizer>
