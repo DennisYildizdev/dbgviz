@@ -14,8 +14,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      # Pinned: the debugger snapshots depend on the Rust version, because
+      # rust-gdb and rust-lldb ship with the toolchain. Newer rust-lldb
+      # scripts also call LLDB APIs that Ubuntu's LLDB 18 lacks. Bump this
+      # together with a snapshot refresh (DBGVIZ_BLESS=1).
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.97.0
           components: rustfmt, clippy
       - name: Install debuggers
         run: sudo apt-get update && sudo apt-get install -y gdb lldb

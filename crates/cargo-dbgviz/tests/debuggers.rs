@@ -199,10 +199,11 @@ fn lldb_shows_generated_visualizers() {
     let output = command.arg(demo_binary()).output().unwrap();
     let stdout = String::from_utf8_lossy(&output.stdout);
     let stderr = String::from_utf8_lossy(&output.stderr);
-    assert!(
-        !stdout.contains("Traceback") && !stderr.contains("Traceback"),
-        "{stdout}\n{stderr}"
-    );
+    // Only our own scripts are checked here; rust-lldb's may fail on an
+    // LLDB version it does not support, which the snapshot then shows.
+    for text in [&stdout, &stderr] {
+        assert!(!text.contains("_lldb.py\", line"), "{stdout}\n{stderr}");
+    }
     check_snapshot("lldb.txt", &normalize(&stdout));
 }
 
